@@ -1,6 +1,6 @@
-FROM ruby:3.1.3-alpine
+FROM ruby:3.4-alpine
 
-RUN apk add make gcc musl-dev patch
+RUN apk upgrade --no-cache && apk add --no-cache make gcc musl-dev patch
 
 RUN bundle config --global frozen 1
 
