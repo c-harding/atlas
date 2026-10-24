@@ -22,10 +22,11 @@ esac
 (
   RAW_DOMAIN="${DOMAIN/#*\/\//}"
   DEPLOY_COMMAND="$(printf "
-    %s docker compose -f%q/docker-compose.yml up --build -d &&
+    docker compose -f%q/docker-compose.yml build --pull &&
+    %s docker compose -f%q/docker-compose.yml up -d &&
     docker system prune -f &&
     (command -v add-site > /dev/null && add-site %q %d; true)
-  " "$PORT_ASSIGNMENT" "${DEPLOY_DIR:?missing, this must be provided to specify where on the server to deploy to}" "$RAW_DOMAIN" "$SERVER_PORT")"
+  " "${DEPLOY_DIR:?missing, this must be provided to specify where on the server to deploy to}" "$PORT_ASSIGNMENT" "$DEPLOY_DIR" "$RAW_DOMAIN" "$SERVER_PORT")"
 
   rsync --exclude=".ec2-deploy" -re"ssh $DEPLOY_FLAG" "${SOURCE_DIR:-.}" "$DEPLOY_TARGET":"$DEPLOY_DIR" &&
   ssh $DEPLOY_FLAG "$DEPLOY_TARGET" "$DEPLOY_COMMAND"
