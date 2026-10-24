@@ -17,7 +17,7 @@
   hidden: false
   cache_size: 10_000_000
 - type: zxy
-  url: "http://{a|b}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png"
+  url: "https://{a|b}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png"
   id: 'fr'
   folder: 'cache/fr'
   title: 'OSM.fr'

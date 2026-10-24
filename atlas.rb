@@ -314,7 +314,7 @@ class StreetMapTileServer < TileServer
 
   def url_to_tile(smref)
     uri = URI(lookup_url % to_os(smref).join('|'))
-    _, rest, tile = uri.open(ssl_verify_mode: OpenSSL::SSL::VERIFY_NONE) do |f|
+    _, rest, tile = uri.open do |f|
       f.lazy.drop(2).next.split('@')
     end
     format(@url, tile, rest)
@@ -855,7 +855,7 @@ else
           throw :not_found if config[:offline]
           puts "Fetching #{tile} from #{tile_server.url_to_tile(tile)}"
           begin
-            tempfile = Down.download(tile_server.url_to_tile(tile), ssl_verify_mode: OpenSSL::SSL::VERIFY_NONE)
+            tempfile = Down.download(tile_server.url_to_tile(tile))
             FileUtils.mv(tempfile.path, cache_path)
           rescue StandardError => e
             puts "Unable to fetch #{tile} from #{tile_server.url_to_tile(tile)}, because #{e.inspect}."
