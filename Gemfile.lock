@@ -21,6 +21,10 @@ GEM
     nokogiri (1.20.0)
       mini_portile2 (~> 2.8.2)
       racc (~> 1.4)
+    nokogiri (1.20.0-aarch64-linux-musl)
+      racc (~> 1.4)
+    nokogiri (1.20.0-x86_64-linux-musl)
+      racc (~> 1.4)
     os_map_ref (0.5.0)
     osgb_convert (0.0.4)
     parallel (1.19.2)
@@ -67,7 +71,9 @@ GEM
     yard (0.9.49)
 
 PLATFORMS
+  aarch64-linux-musl
   ruby
+  x86_64-linux-musl
 
 DEPENDENCIES
   attr_extras (~> 6.2)
